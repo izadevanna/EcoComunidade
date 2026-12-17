@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Bacanga — Monitoramento de Manguezais</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-conteudo">
+      <div class="hero-rotulo">
+        <span>Mapa Bacanga</span>
+      </div>
+      <div class="hero-texto">
+        <h1>Monitoramento comunitário do encontro do Rio Bacanga com o oceano.</h1>
+      </div>
+      <div class="hero-acoes">
+        <button id="btn-novo-ponto" class="btn-acao azul">Registrar ponto</button>
+        <button id="btn-sobre" class="btn-acao rosa">Sobre o mangue</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="principal">
+    <!-- Grade de resumo e filtros -->
+    <section class="grade-cards">
+      <button class="card-filtro ativo" data-filtro="todos">
+        <strong id="count-todos">0</strong>
+        <span>Todos os pontos</span>
+      </button>
+      <button class="card-filtro critico" data-filtro="critico">
+        <strong id="count-critico">0</strong>
+        <span>Críticos</span>
+      </button>
+      <button class="card-filtro atencao" data-filtro="atencao">
+        <strong id="count-atencao">0</strong>
+        <span>Atenção</span>
+      </button>
+      <button class="card-filtro limpo" data-filtro="limpo">
+        <strong id="count-limpo">0</strong>
+        <span>Limpos</span>
+      </button>
+    </section>
+
+    <!-- Mapa interativo -->
+    <section class="bloco-mapa">
+      <div id="mapa" class="mapa"></div>
+    </section>
+
+    <!-- Lista de pontos registrados -->
+    <section class="secao-lista">
+      <ul id="lista-pontos" class="grade-pontos"></ul>
+    </section>
+  </main>
+
+  <!-- Modal: registrar novo ponto -->
+  <div id="modal-registro" class="modal oculto">
+    <div class="modal-conteudo">
+      <h2>Registrar ponto no mapa</h2>
+      <p class="modal-sub">Clique em um local do mapa ou preencha os dados abaixo.</p>
+      <form id="form-ponto">
+        <label>
+          Nome do local
+          <input type="text" id="input-nome" placeholder="Ex: Margem da Barragem do Bacanga" required />
+        </label>
+        <label>
+          Nível de alerta
+          <select id="input-nivel" required>
+            <option value="critico">Crítico (alto acúmulo de resíduos)</option>
+            <option value="atencao">Atenção (sujeira moderada)</option>
+            <option value="limpo">Limpo / Recuperado</option>
+          </select>
+        </label>
+        <label>
+          Descrição
+          <textarea id="input-descricao" rows="3" placeholder="Descreva a situação do local" required></textarea>
+        </label>
+        <div class="modal-acoes">
+          <button type="button" id="btn-cancelar-registro" class="btn-secundario">Cancelar</button>
+          <button type="submit" class="btn-acao azul">Salvar ponto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: sobre o mangue -->
+  <div id="modal-sobre" class="modal oculto">
+    <div class="modal-conteudo">
+      <h2>Por que proteger o mangue do Bacanga?</h2>
+      <p>
+        O encontro do Rio Bacanga com o oceano faz parte das Reentrâncias Maranhenses e é fundamental para a biodiversidade marinha e proteção da costa.
+      </p>
+      <ul class="lista-dicas">
+        <li>Evite o descarte de plástico próximo às margens e igarapés.</li>
+        <li>Registre pontos críticos para apoiar mutirões de limpeza.</li>
+        <li>Marque as áreas como limpas assim que forem recuperadas.</li>
+      </ul>
+      <div class="modal-acoes">
+        <button id="btn-fechar-sobre" class="btn-acao azul">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
